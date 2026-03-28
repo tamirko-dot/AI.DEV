@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Precision Fiscal - תוצאות חישוב המס</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#00201b",
+            "primary-container": "#0047ab",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-primary-fixed": "#001946",
+            "surface-container-high": "#dbe9ff",
+            "tertiary": "#003f37",
+            "tertiary-fixed": "#97f3e2",
+            "surface": "#f8f9ff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c3c6d5",
+            "on-background": "#011d35",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#307231",
+            "on-secondary-fixed": "#002203",
+            "tertiary-container": "#00584d",
+            "secondary-container": "#acf4a4",
+            "on-secondary-fixed-variant": "#0c5216",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#a5bdff",
+            "surface-tint": "#2559bd",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#91d78a",
+            "on-error-container": "#93000a",
+            "surface-dim": "#c4dcfd",
+            "on-surface": "#011d35",
+            "error": "#ba1a1a",
+            "secondary": "#2a6b2c",
+            "primary": "#00327d",
+            "inverse-surface": "#19324b",
+            "outline": "#737784",
+            "background": "#f8f9ff",
+            "inverse-on-surface": "#e9f1ff",
+            "surface-variant": "#d1e4ff",
+            "inverse-primary": "#b1c5ff",
+            "on-surface-variant": "#434653",
+            "primary-fixed": "#dae2ff",
+            "on-tertiary-container": "#73cfbe",
+            "surface-container-low": "#eef4ff",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#acf4a4",
+            "tertiary-fixed-dim": "#7ad7c6",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#e4efff",
+            "on-primary-fixed-variant": "#00419e",
+            "surface-container-highest": "#d1e4ff",
+            "on-tertiary-fixed-variant": "#005047"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; min-height: max(884px, 100dvh); }
+    h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+
+<!-- Top Navigation -->
+<header class="bg-slate-50 dark:bg-slate-950 docked full-width top-0 sticky z-50">
+  <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+        <span class="material-symbols-outlined text-blue-900" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+      </div>
+      <span class="text-xl font-extrabold text-blue-900 dark:text-blue-500">Precision Fiscal</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-on-surface-variant hidden md:block">{{ taxpayer.name }} | ת.ז {{ taxpayer.id_number }}</span>
+      <button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">
+        <span class="material-symbols-outlined text-blue-900 dark:text-blue-400">notifications</span>
+      </button>
+      <a href="/" class="p-2 rounded-full hover:bg-slate-200/50 transition-colors" title="חישוב חדש">
+        <span class="material-symbols-outlined text-blue-900">arrow_back</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pt-8 pb-32">
+
+  <!-- Hero Refund Section -->
+  <section class="relative mb-16">
+    <div class="bg-gradient-to-r from-primary to-primary-container rounded-[2rem] p-10 md:p-16 text-on-primary shadow-2xl overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+      <div class="relative z-10">
+        <span class="font-label text-sm uppercase tracking-widest opacity-80 mb-4 block">החזר מס משוער</span>
+        <h1 class="font-headline font-extrabold text-6xl md:text-8xl tracking-tighter mb-4">
+          ₪{{ "{:,.0f}".format(result.total_refund) }}
+        </h1>
+        <p class="font-body text-lg opacity-90 max-w-md">
+          החישוב התבסס על {{ result.documents | length }} מסמכים שהועלו עבור
+          שנות המס {{ taxpayer.tax_years | join(', ') }}.
+        </p>
+      </div>
+    </div>
+
+    <!-- Floating Summary Card -->
+    <div class="md:absolute -bottom-10 left-10 right-10 md:right-auto md:w-80 bg-surface-container-highest rounded-xl p-6 shadow-xl transform translate-y-4 md:translate-y-0 border-white/20 border backdrop-blur-sm">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-bold text-on-surface-variant">סטטוס חישוב</span>
+        <span class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold uppercase">מאושר</span>
+      </div>
+      <div class="space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-on-surface-variant">הכנסה שנתית ממוצעת</span>
+          <span class="font-bold">₪{{ "{:,.0f}".format(result.average_income) }}</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-on-surface-variant">מס ששולם בפועל</span>
+          <span class="font-bold">₪{{ "{:,.0f}".format(result.total_tax_paid) }}</span>
+        </div>
+        <div class="h-px bg-outline-variant opacity-30 my-2"></div>
+        <div class="flex justify-between text-sm">
+          <span class="text-primary font-bold">יתרה להחזר</span>
+          <span class="text-primary font-bold">₪{{ "{:,.0f}".format(result.total_refund) }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Analysis -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+    <!-- Tax Year Breakdown -->
+    <div class="md:col-span-2 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+      <h2 class="font-headline font-bold text-2xl mb-8">פירוט לפי שנת מס</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="text-on-surface-variant border-b border-surface-container-high">
+              <th class="pb-4 font-semibold">שנה</th>
+              <th class="pb-4 font-semibold">הכנסה ברוטו</th>
+              <th class="pb-4 font-semibold">נקודות זיכוי</th>
+              <th class="pb-4 font-semibold text-primary">החזר צפוי</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-container-low">
+            {% for y in result.years %}
+            <tr class="group hover:bg-surface-container-low transition-colors">
+              <td class="py-5 font-headline font-bold">{{ y.year }}</td>
+              <td class="py-5">₪{{ "{:,.0f}".format(y.gross_income) }}</td>
+              <td class="py-5">{{ y.credit_points }}</td>
+              <td class="py-5 font-bold text-primary">₪{{ "{:,.0f}".format(y.refund) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Visual Chart -->
+    <div class="bg-surface-container rounded-xl p-8 flex flex-col justify-between">
+      <div>
+        <h3 class="font-headline font-bold text-lg mb-2">חלוקת הטבות</h3>
+        <p class="text-on-surface-variant text-sm mb-6">הגורמים המשפיעים ביותר על ההחזר שלך</p>
+      </div>
+      <div class="flex items-end justify-between h-48 gap-4 px-4">
+        <div class="w-full bg-primary-container rounded-t-lg relative group" style="height: 85%;">
+          <div class="absolute -top-8 right-0 left-0 text-center text-xs font-bold text-primary">85%</div>
+        </div>
+        <div class="w-full bg-primary rounded-t-lg relative group" style="height: 45%;">
+          <div class="absolute -top-8 right-0 left-0 text-center text-xs font-bold text-primary">45%</div>
+        </div>
+        <div class="w-full bg-surface-tint rounded-t-lg relative group" style="height: 60%;">
+          <div class="absolute -top-8 right-0 left-0 text-center text-xs font-bold text-primary">60%</div>
+        </div>
+      </div>
+      <div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+        <span>נקודות זיכוי</span>
+        <span>פנסיה</span>
+        <span>תרומות</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Result Full Text -->
+  <section class="bg-surface-container-low rounded-xl p-8 mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="material-symbols-outlined text-blue-900">smart_toy</span>
+      <h2 class="font-headline font-bold text-2xl">דוח מלא מסוכני ה-AI</h2>
+    </div>
+    <div class="bg-white rounded-xl p-6 max-h-96 overflow-y-auto text-sm text-on-surface-variant leading-relaxed whitespace-pre-wrap">{{ result.raw_text }}</div>
+  </section>
+
+  <!-- Documents & Evidence -->
+  <section class="bg-surface-container-low rounded-xl p-8 mb-12">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="font-headline font-bold text-2xl">מסמכים שעובדו</h2>
+      <a href="/" class="text-primary font-bold text-sm flex items-center gap-2 hover:opacity-70 transition-opacity">
+        <span>הוסף מסמך נוסף</span>
+        <span class="material-symbols-outlined text-lg">add_circle</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {% set icon_colors = {
+        'description': ('bg-error-container', 'text-on-error-container'),
+        'receipt_long': ('bg-secondary-container', 'text-on-secondary-container'),
+        'account_balance': ('bg-primary-fixed', 'text-on-primary-fixed-variant'),
+        'dashboard': ('bg-tertiary-fixed', 'text-on-tertiary-fixed-variant')
+      } %}
+      {% for doc in result.documents %}
+      {% set colors = icon_colors.get(doc.icon, ('bg-surface-container-high', 'text-on-surface')) %}
+      <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 border border-outline-variant/10">
+        <div class="w-12 h-12 rounded-lg {{ colors[0] }} flex items-center justify-center {{ colors[1] }}">
+          <span class="material-symbols-outlined">{{ doc.icon }}</span>
+        </div>
+        <div>
+          <div class="text-sm font-bold truncate w-32">{{ doc.name }}</div>
+          <div class="text-[10px] text-on-surface-variant">{{ doc.date }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <div class="flex flex-col md:flex-row gap-6 items-center justify-center mb-12">
+    <button onclick="window.print()"
+      class="w-full md:w-auto px-12 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl font-bold text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all">
+      הגש בקשה להחזר עכשיו
+    </button>
+    <button onclick="window.print()"
+      class="w-full md:w-auto px-12 py-5 bg-surface-container-high text-on-primary-fixed-variant rounded-xl font-bold text-lg hover:bg-surface-container-highest transition-colors">
+      הורד דוח מפורט (PDF)
+    </button>
+  </div>
+
+</main>
+
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 backdrop-blur-md rounded-t-3xl border-t border-slate-100 shadow-[0_-4px_24px_rgba(1,29,53,0.06)] z-50">
+  <a class="flex flex-col items-center justify-center bg-blue-100/50 text-blue-800 rounded-2xl px-5 py-2" href="#">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+    <span class="text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-slate-500 px-5 py-2" href="#">
+    <span class="material-symbols-outlined">description</span>
+    <span class="text-[11px] font-semibold uppercase tracking-wider mt-1">My Documents</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-slate-500 px-5 py-2" href="#">
+    <span class="material-symbols-outlined">support_agent</span>
+    <span class="text-[11px] font-semibold uppercase tracking-wider mt-1">Support</span>
+  </a>
+</nav>
+
+<!-- Desktop Sidebar -->
+<div class="hidden md:block fixed right-0 top-20 bottom-0 w-20 bg-surface-container-low border-l border-outline-variant/10 z-40">
+  <div class="flex flex-col items-center gap-8 py-10">
+    <a class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+    </a>
+    <a class="w-12 h-12 rounded-xl text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors" href="#">
+      <span class="material-symbols-outlined">description</span>
+    </a>
+    <a class="w-12 h-12 rounded-xl text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors" href="#">
+      <span class="material-symbols-outlined">support_agent</span>
+    </a>
+    <div class="mt-auto mb-4">
+      <a class="w-12 h-12 rounded-xl text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors" href="/">
+        <span class="material-symbols-outlined">settings</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

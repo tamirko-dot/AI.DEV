@@ -1,0 +1,21 @@
+# ── Core ────────────────────────────────────────────
+crewai[tools]==1.10.1
+crewai-tools>=0.17.0
+
+# ── Custom RAG dependencies ─────────────────────────
+sentence-transformers>=3.3.0
+faiss-cpu>=1.9.0
+pdfplumber>=0.11.0
+langchain-text-splitters>=0.3.0
+
+# ── Web Search ──────────────────────────────────────
+# Serper is built into crewai-tools — just set env var
+
+# ── Email via Composio ──────────────────────────────
+composio-crewai>=0.6.0
+
+# ── PDF generation (for the sample doc) ─────────────
+reportlab>=4.1.0
+
+# ── Env loading ─────────────────────────────────────
+python-dotenv>=1.0.0

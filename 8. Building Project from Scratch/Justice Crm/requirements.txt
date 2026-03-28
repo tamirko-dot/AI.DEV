@@ -1,0 +1,12 @@
+flask==3.0.3
+flask-cors==4.0.1
+crewai==0.80.0
+crewai-tools==0.17.0
+langchain==0.3.7
+langchain-openai==0.2.8
+langchain-community==0.3.7
+supabase==2.10.0
+python-dotenv==1.0.1
+openai==1.55.3
+duckduckgo-search==6.3.7
+gunicorn==23.0.0

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>הזנת נתוני טופס 106</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>body{font-family:'Heebo',sans-serif;}</style>
+</head>
+<body class="bg-slate-100 min-h-screen py-10 px-4">
+
+<div class="max-w-3xl mx-auto">
+
+  <!-- Header -->
+  <div class="bg-gradient-to-l from-blue-900 to-blue-700 text-white rounded-2xl p-8 mb-6 shadow-xl">
+    <p class="text-blue-200 text-xs uppercase tracking-widest mb-1">Precision Fiscal · הזנה ידנית</p>
+    <h1 class="text-3xl font-black">טופס 106</h1>
+    <p class="text-blue-200 mt-1 text-sm">אישור שנתי ממעסיק — נתונים לחישוב החזר מס הכנסה</p>
+    {% if taxpayer_name %}
+    <p class="mt-3 text-white font-bold">נישום: {{ taxpayer_name }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  {% for cat, msg in messages %}
+  <div class="mb-4 p-4 rounded-xl {% if cat=='error' %}bg-red-100 text-red-800 border border-red-300{% else %}bg-green-100 text-green-800 border border-green-300{% endif %}">
+    {{ msg }}
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <form action="/save_form106" method="POST" id="f106">
+    <input type="hidden" name="taxpayer_name" value="{{ taxpayer_name or '' }}"/>
+
+    <!-- פרטי מעסיק -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <h2 class="font-bold text-blue-900 text-lg mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold">1</span>
+        פרטי מעסיק ותקופת העסקה
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">שם המעסיק (שדה 014)</label>
+          <input type="text" name="employer_name" placeholder="חברת X בע״מ"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">מספר תיק מעסיק (שדה 010)</label>
+          <input type="text" name="employer_file" placeholder="xxxxxxxxx"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">שנת מס *</label>
+          <select name="tax_year" required
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50">
+            <option value="">בחר שנה</option>
+            {% for y in range(2024, 2018, -1) %}
+            <option value="{{ y }}" {% if y==2022 %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">מספר חודשי העסקה</label>
+          <input type="number" name="months_employed" min="1" max="12" value="12" placeholder="12"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- הכנסות -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <h2 class="font-bold text-blue-900 text-lg mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold">2</span>
+        הכנסות מעבודה
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            סך הכנסת עבודה ברוטו <span class="text-blue-700">(שדה 158)</span> *
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="gross_income" required placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">סך שכר ברוטו לשנה כולל כל תוספות</p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הכנסה שחויבה בביטוח לאומי <span class="text-blue-700">(שדה 245)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="income_for_bituach" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הכנסה שחויבה בפנסיה <span class="text-blue-700">(שדה 076)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="income_for_pension" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ניכויים ומסים -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <h2 class="font-bold text-blue-900 text-lg mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold">3</span>
+        מסים וניכויים שנוכו
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            מס הכנסה שנוכה במקור <span class="text-blue-700">(שדה 042)</span> *
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="tax_withheld" required placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            ביטוח לאומי — חלק עובד <span class="text-blue-700">(שדה 045)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="bituach_leumi_employee" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            ביטוח בריאות — חלק עובד <span class="text-blue-700">(שדה 048)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="health_insurance_employee" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- פנסיה וקרן השתלמות -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <h2 class="font-bold text-blue-900 text-lg mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold">4</span>
+        פנסיה וקרן השתלמות
+        <span class="text-xs font-normal text-gray-500">(משפיעים על ניכויים מותרים — סעיף 47)</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הפקדת עובד לפנסיה <span class="text-blue-700">(שדה 228)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="pension_employee" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הפקדת מעסיק לפנסיה <span class="text-blue-700">(שדה 229)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="pension_employer" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הפקדת עובד לקרן השתלמות <span class="text-blue-700">(שדה 240)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="hishtalmut_employee" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            הפקדת מעסיק לקרן השתלמות <span class="text-blue-700">(שדה 241)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="hishtalmut_employer" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- נקודות זיכוי שהופעלו ע"י המעסיק -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <h2 class="font-bold text-blue-900 text-lg mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold">5</span>
+        נקודות זיכוי שהופעלו ע"י המעסיק
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            נקודות זיכוי שהופעלו <span class="text-blue-700">(שדה 042ז)</span>
+          </label>
+          <input type="number" name="credit_points_used" step="0.25" min="0" placeholder="0"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">
+            זיכוי מס שנוצל <span class="text-blue-700">(שדה 042ח)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute right-3 top-2.5 text-gray-400 font-bold">₪</span>
+            <input type="number" name="credit_used_amount" placeholder="0" min="0"
+              class="w-full border border-gray-300 rounded-lg pr-8 pl-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 bg-slate-50"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- כפתורי פעולה -->
+    <div class="flex gap-4">
+      <button type="submit"
+        class="flex-1 py-4 bg-gradient-to-l from-blue-900 to-blue-700 text-white rounded-xl font-bold text-base shadow-lg hover:scale-[1.01] active:scale-95 transition-all">
+        שמור נתוני טופס 106 ←
+      </button>
+      <a href="/" class="px-6 py-4 bg-gray-100 text-gray-700 rounded-xl font-bold text-base hover:bg-gray-200 transition-colors text-center">
+        ביטול
+      </a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  // עיצוב אוטומטי של שדות מספר עם פסיקים
+  document.querySelectorAll('input[type=number]').forEach(el => {
+    el.addEventListener('focus', () => el.select());
+  });
+</script>
+
+</body>
+</html>

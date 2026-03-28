@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Viral Kitchen — תיאור פרויקט</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #c0392b;
+      --red-dark: #922b21;
+      --red-light:#fadbd8;
+      --orange:   #e67e22;
+      --yellow:   #f9e79f;
+      --cream:    #fdfaf6;
+      --gray-50:  #f9f9f9;
+      --gray-100: #f2f2f2;
+      --gray-200: #e0e0e0;
+      --gray-600: #555;
+      --gray-800: #222;
+      --white:    #ffffff;
+      --shadow:   0 4px 20px rgba(0,0,0,0.08);
+      --radius:   14px;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: var(--cream);
+      color: var(--gray-800);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    a { color: var(--red); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 60%, var(--orange) 100%);
+      color: var(--white);
+      padding: 70px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "🍽";
+      font-size: 180px;
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      opacity: 0.07;
+      line-height: 1;
+    }
+    .hero::after {
+      content: "📱";
+      font-size: 180px;
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      opacity: 0.07;
+      line-height: 1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .hero .tagline {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .hero .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    section + section {
+      border-top: 2px solid var(--gray-200);
+    }
+
+    /* ── Section Titles ── */
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--red-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title .icon { font-size: 1.6rem; }
+    .section-subtitle {
+      color: var(--gray-600);
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+    }
+
+    /* ── Overview Grid ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .overview-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--red);
+    }
+    .overview-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-bottom: 10px;
+    }
+    .overview-card p {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+    }
+
+    /* ── Pipeline Diagram ── */
+    .pipeline {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 40px 0;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .pipeline-phase {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      min-width: 200px;
+      flex: 1;
+      position: relative;
+    }
+    .pipeline-phase:not(:last-child)::after {
+      content: "→";
+      font-size: 1.8rem;
+      color: var(--red);
+      position: absolute;
+      right: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      font-weight: 900;
+    }
+    .pipeline-phase + .pipeline-phase { margin-right: 20px; }
+    .phase-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .phase-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .phase-agents {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .phase-agent-chip {
+      background: var(--red-light);
+      color: var(--red-dark);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .parallel-note {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* ── Agent Cards ── */
+    .agent-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+    .agent-header {
+      padding: 28px 32px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .agent-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .agent-meta { flex: 1; }
+    .agent-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-600);
+      margin-bottom: 4px;
+    }
+    .agent-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .agent-role {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      font-style: italic;
+    }
+    .agent-phase-badge {
+      background: var(--red);
+      color: var(--white);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .agent-body {
+      padding: 0 32px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .agent-body { grid-template-columns: 1fr; }
+      .pipeline { flex-direction: column; }
+      .pipeline-phase::after { display: none; }
+      .pipeline-phase + .pipeline-phase { margin-right: 0; margin-top: 16px; }
+    }
+
+    .agent-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red-dark);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--red-light);
+    }
+
+    .agent-goal {
+      grid-column: 1 / -1;
+      background: var(--gray-50);
+      border-right: 4px solid var(--red);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .agent-backstory {
+      grid-column: 1 / -1;
+      background: var(--yellow);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #555;
+      border-right: 4px solid var(--orange);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      border-radius: 8px;
+      padding: 5px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .tag-tool {
+      background: #eaf4fb;
+      color: #1a6fa0;
+      border: 1px solid #aed6f1;
+    }
+    .tag-skill {
+      background: #eafaf1;
+      color: #1e8449;
+      border: 1px solid #a9dfbf;
+    }
+    .tag-output {
+      background: #fef9e7;
+      color: #9a7d0a;
+      border: 1px solid #f9e79f;
+    }
+
+    .config-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .config-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+    .config-table td:first-child {
+      font-weight: 700;
+      color: var(--gray-600);
+      white-space: nowrap;
+      width: 45%;
+    }
+
+    /* ── Env Vars ── */
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .env-row {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .env-key {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+    .env-default {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+    .env-desc {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    /* ── Output Files ── */
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .output-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--orange);
+    }
+    .output-path {
+      font-family: 'Courier New', monospace;
+      font-size: 0.83rem;
+      color: var(--red-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .output-desc {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+    }
+
+    /* ── Rules ── */
+    .rules-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .rules-list li {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 14px 18px 14px 48px;
+      box-shadow: var(--shadow);
+      position: relative;
+      font-size: 0.92rem;
+    }
+    .rules-list li::before {
+      content: "✔";
+      position: absolute;
+      right: auto;
+      left: auto;
+      font-size: 1rem;
+      color: var(--red);
+      right: 16px;
+      top: 14px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--gray-800);
+      color: var(--gray-200);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── Divider ── */
+    .divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+      border-radius: 2px;
+      margin: 40px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ HERO ══ -->
+<div class="hero">
+  <h1>🍳 The Viral Kitchen</h1>
+  <p class="tagline">מערכת בינה מלאכותית אוטומטית לגילוי מגמות קולינריות חודשיות</p>
+  <div class="badge-row">
+    <span class="badge">🤖 CrewAI</span>
+    <span class="badge">4 סוכנים</span>
+    <span class="badge">3 שלבי ביצוע</span>
+    <span class="badge">GPT-4o Vision</span>
+    <span class="badge">Instagram + Web</span>
+    <span class="badge">Python</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ OVERVIEW ══ -->
+<div class="container">
+  <section>
+    <h2 class="section-title"><span class="icon">📋</span> סקירת הפרויקט</h2>
+    <p class="section-subtitle">מה המערכת עושה, ולמה</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <h3>🎯 המטרה</h3>
+        <p>לגלות אוטומטית את 10 המנות הוויראליות ביותר של כל חודש, לשחזר מתכונים מלאים לכל מנה, ולהפיק ספר בישול חודשי מלוטש בפורמט Markdown — ללא התערבות אנושית.</p>
+      </div>
+      <div class="overview-card">
+        <h3>🌐 מקורות המידע</h3>
+        <p>גילוי כפול: סריקת פרסומים קולינריים מובילים באינטרנט (Eater, Bon Appétit, NYT Cooking ועוד) <strong>במקביל</strong> לסריקת Instagram Reels ע"י ניתוח ויזואלי AI.</p>
+      </div>
+      <div class="overview-card">
+        <h3>⚙️ הטכנולוגיה</h3>
+        <p>בנוי על CrewAI עם 4 סוכני LLM מתמחים, כלים מותאמים אישית (Apify + GPT-4o Vision), חיפוש ווב (Serper), ומנגנון זיכרון משותף ע"י OpenAI Embeddings.</p>
+      </div>
+      <div class="overview-card">
+        <h3>📦 הפלט הסופי</h3>
+        <p>ספר בישול מלא בעברית/אנגלית: עמוד שער, מבוא עורך, תוכן עניינים, מתכונים מאורגנים לפי אזור גאוגרפי, קטע מיוחד ל-"Instagram Originals", ומילון מונחים קולינריים.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PIPELINE ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">🔄</span> ארכיטקטורת הפייפליין</h2>
+    <p class="section-subtitle">3 שלבים, 4 סוכנים, תזמור אסינכרוני</p>
+
+    <div class="pipeline">
+      <div class="pipeline-phase">
+        <div class="phase-label">שלב 1</div>
+        <div class="phase-title">גילוי מקבילי</div>
+        <div class="phase-agents">
+          <div class="phase-agent-chip">🔍 Food Scout</div>
+          <div class="phase-agent-chip">📱 Instagram Scout</div>
+        </div>
+        <div class="parallel-note">רצים בו-זמנית<br/>asyncio.gather + ThreadPoolExecutor</div>
+      </div>
+
+      <div class="pipeline-phase" style="margin-right:20px;">
+        <div class="phase-label">שלב 2</div>
+        <div class="phase-title">הנדסת מתכונים</div>
+        <div class="phase-agents">
+          <div class="phase-agent-chip">👨‍🍳 Recipe Engineer</div>
+        </div>
+        <div class="parallel-note">סדרתי — מחכה לסיום שלב 1</div>
+      </div>
+
+      <div class="pipeline-phase" style="margin-right:20px;">
+        <div class="phase-label">שלב 3</div>
+        <div class="phase-title">עריכה וקומפילציה</div>
+        <div class="phase-agents">
+          <div class="phase-agent-chip">📚 Cookbook Editor</div>
+        </div>
+        <div class="parallel-note">סדרתי — מחכה לסיום שלב 2</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border-radius:var(--radius);padding:20px 28px;box-shadow:var(--shadow);margin-top:10px;font-size:0.93rem;line-height:1.9;color:var(--gray-600);">
+      <strong style="color:var(--gray-800);">זרימת הנתונים:</strong>
+      &nbsp;
+      <code style="background:var(--gray-100);padding:2px 7px;border-radius:5px;font-size:0.85rem;">web_dishes.json</code>
+      &nbsp;+&nbsp;
+      <code style="background:var(--gray-100);padding:2px 7px;border-radius:5px;font-size:0.85rem;">ig_dishes.json</code>
+      &nbsp;→&nbsp;
+      <code style="background:var(--gray-100);padding:2px 7px;border-radius:5px;font-size:0.85rem;">trending_dishes_final.json</code>
+      &nbsp;+&nbsp;
+      <code style="background:var(--gray-100);padding:2px 7px;border-radius:5px;font-size:0.85rem;">dish_01…10.md</code>
+      &nbsp;→&nbsp;
+      <code style="background:var(--gray-100);padding:2px 7px;border-radius:5px;font-size:0.85rem;">cookbook_March_2026.md</code>
+    </div>
+  </section>
+
+  <!-- ══ AGENTS ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">🤖</span> הסוכנים — תיאור מפורט</h2>
+    <p class="section-subtitle">4 סוכנים מתמחים, כל אחד עם תפקיד, כלים ומיומנויות ייחודיים</p>
+
+    <!-- ── AGENT 1 ── -->
+    <div class="agent-card">
+      <div class="agent-header" style="background:linear-gradient(135deg,#fdf2f0,#fff);">
+        <div class="agent-emoji">🔍</div>
+        <div class="agent-meta">
+          <div class="agent-number">סוכן מספר 1 — שלב 1</div>
+          <div class="agent-name">Food Scout</div>
+          <div class="agent-role">Viral Food Scout — צייד מגמות קולינריות</div>
+        </div>
+        <div class="agent-phase-badge">Phase 1 — מקביל</div>
+      </div>
+
+      <div class="agent-body">
+        <div class="agent-goal" style="grid-column:1/-1">
+          <div class="agent-section-title">🎯 מטרה</div>
+          לסרוק את האינטרנט ולזהות את 10 המנות הכי נמצאות בדיבור ובכותרות חודש זה.
+          הסוכן מתמקד בבלוגי אוכל, אתרי חדשות קולינריות ופרסומים מובילים כגון Eater, Food52, Bon Appétit, NYT Cooking ו-Serious Eats.
+          עבור כל מנה הוא אוסף: שם המנה, מדינת מוצא, 3–5 מרכיבים מרכזיים, סיבת ההתויירלות, ו-2 כתובות URL מאומתות כמקורות.
+          את הנתונים שומר כ-JSON ב-<code>output/web_dishes.json</code>.
+        </div>
+
+        <div class="agent-backstory" style="grid-column:1/-1">
+          <div class="agent-section-title">📖 רקע ואישיות</div>
+          עיתונאי אוכל ותיק עם 15 שנות ניסיון במעקב אחר מגמות קולינריות עולמיות עבור מסעדות מישלן ופרסומים קולינריים מובילים.
+          מומחה בזיהוי דפוסי תרבות מזון מתעוררים בתקשורת הכתובה לפני שהם מגיעים לתפריטים המיינסטרים.
+          שיטתי, ממוקד מקורות, ובעל ידע עמוק בהיסטוריה של מטבחי העולם.
+        </div>
+
+        <div>
+          <div class="agent-section-title">🛠 כלים</div>
+          <div class="tag-list">
+            <span class="tag tag-tool">SerperDevTool</span>
+            <span class="tag tag-tool">ScrapeWebsiteTool</span>
+            <span class="tag tag-tool">FileWriterTool</span>
+          </div>
+          <br/>
+          <table class="config-table">
+            <tr><td>SerperDevTool</td><td>חיפוש ווב רחב בפרסומים קולינריים ובלוגים</td></tr>
+            <tr><td>ScrapeWebsiteTool</td><td>חילוץ תוכן מאמרים ונתוני מגמות</td></tr>
+            <tr><td>FileWriterTool</td><td>שמירת הפלט המובנה לדיסק</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="agent-section-title">💡 מיומנויות</div>
+          <div class="tag-list">
+            <span class="tag tag-skill">זיהוי מגמות</span>
+            <span class="tag tag-skill">אימות מקורות</span>
+            <span class="tag tag-skill">חילוץ נתונים מובנה</span>
+            <span class="tag tag-skill">אוריינות קולינרית תרבותית</span>
+            <span class="tag tag-skill">ידע מטבחי עולמי</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">📤 פלט</div>
+          <div class="tag-list">
+            <span class="tag tag-output">output/web_dishes.json</span>
+          </div>
+          <br/>
+          <p style="font-size:0.88rem;color:var(--gray-600);">מערך JSON של 10 אובייקטים, כל אחד עם: <code>name, origin, key_ingredients, trend_reason, sources</code></p>
+        </div>
+
+        <div>
+          <div class="agent-section-title">⚙️ תצורת LLM</div>
+          <table class="config-table">
+            <tr><td>מודל</td><td><code>LLM_MODEL</code> (ברירת מחדל: gpt-4o)</td></tr>
+            <tr><td>טמפרטורה</td><td>0.7</td></tr>
+            <tr><td>זיכרון</td><td>מופעל ✅</td></tr>
+            <tr><td>מקסימום איטרציות</td><td>8</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 2 ── -->
+    <div class="agent-card">
+      <div class="agent-header" style="background:linear-gradient(135deg,#f0f4ff,#fff);">
+        <div class="agent-emoji">📱</div>
+        <div class="agent-meta">
+          <div class="agent-number">סוכן מספר 2 — שלב 1</div>
+          <div class="agent-name">Instagram Scout</div>
+          <div class="agent-role">Instagram Culinary Intelligence Agent — סוכן מודיעין קולינרי של אינסטגרם</div>
+        </div>
+        <div class="agent-phase-badge">Phase 1 — מקביל</div>
+      </div>
+
+      <div class="agent-body">
+        <div class="agent-goal" style="grid-column:1/-1">
+          <div class="agent-section-title">🎯 מטרה</div>
+          לסרוק Instagram Reels ווידאו אוכל ויראליים באמצעות האשטאגים בעלי אות גבוה:
+          <em>#foodtrend, #viralrecipe, #foodtok, #reelsfood, #mukbang, #foodie, #cheflife, #streetfood, #newrecipe</em>.
+          לכל ריל: ניתוח התמונה הממוזערת בראיה ממוחשבת, חילוץ שם המנה ומרכיבים נראים, קריאה ופרשנות של כיתוב (כולל תרגום טקסט שאינו אנגלית), וניקוד אינטראקציה לפי לייקים וצפיות.
+          זיהוי 10 המנות הוויראליות ביותר לפי ציון משולב של אטרקטיביות ויזואלית ומדדי אינטראקציה.
+          שמירה ב-<code>output/ig_dishes.json</code>.
+        </div>
+
+        <div class="agent-backstory" style="grid-column:1/-1">
+          <div class="agent-section-title">📖 רקע ואישיות</div>
+          מומחה מודיעין מדיה חברתית בתחום האוכל שבילה שנים במעקב אחר אינסטגרם וטיקטוק לגילוי מגמות מזון מתעוררות לפני שהן מגיעות לתקשורת המיינסטרים.
+          משלב ניתוח AI ויזואלי עם נתוני אינטראקציה לחיזוי אילו מנות יהפכו לוויראליות.
+          שולט בקריאת אסתטיקת מזון, סגנונות הגשה ופיוז'ן אוכל בין-תרבותי ממסגרת וידאו בודדת.
+          עובד מהיר, במקביל לסוכנים אחרים, ומאומן להבחין בין מגמות ויראליות אמיתיות לתוכן ממומן.
+        </div>
+
+        <div>
+          <div class="agent-section-title">🛠 כלים</div>
+          <div class="tag-list">
+            <span class="tag tag-tool">InstagramReelsTool</span>
+            <span class="tag tag-tool">VisionAnalysisTool</span>
+            <span class="tag tag-tool">FileWriterTool</span>
+          </div>
+          <br/>
+          <table class="config-table">
+            <tr><td>InstagramReelsTool</td><td>סריקת Reels אחרונים לפי האשטאג דרך Apify — מחזיר כיתוב, URL, תמונה ממוזערת, לייקים, צפיות</td></tr>
+            <tr><td>VisionAnalysisTool</td><td>ניתוח תמונות מזון ע"י GPT-4o Vision — מחזיר שם מנה, מרכיבים, טכניקת בישול, ציון אטרקטיביות (1–10), פוטנציאל מגמה (1–10)</td></tr>
+            <tr><td>FileWriterTool</td><td>שמירת הפלט המובנה לדיסק</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="agent-section-title">💡 מיומנויות</div>
+          <div class="tag-list">
+            <span class="tag tag-skill">ניתוח מגמות מדיה חברתית</span>
+            <span class="tag tag-skill">פרשנות ראיה ממוחשבת</span>
+            <span class="tag tag-skill">ניקוד אינטראקציה</span>
+            <span class="tag tag-skill">ניתוח כיתובים</span>
+            <span class="tag tag-skill">הבנת תוכן רב-לשוני</span>
+            <span class="tag tag-skill">זיהוי מזון ויזואלי</span>
+            <span class="tag tag-skill">סינון תוכן ממומן</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">📤 פלט</div>
+          <div class="tag-list">
+            <span class="tag tag-output">output/ig_dishes.json</span>
+          </div>
+          <br/>
+          <p style="font-size:0.88rem;color:var(--gray-600);">מערך JSON של 10 אובייקטים: <code>name, origin, visual_ingredients, engagement_score, trend_potential, reel_url</code></p>
+        </div>
+
+        <div>
+          <div class="agent-section-title">⚙️ תצורת LLM</div>
+          <table class="config-table">
+            <tr><td>מודל</td><td><code>LLM_VISION_MODEL</code> (ברירת מחדל: gpt-4o)</td></tr>
+            <tr><td>טמפרטורה</td><td>0.5</td></tr>
+            <tr><td>זיכרון</td><td>מופעל ✅</td></tr>
+            <tr><td>מקסימום איטרציות</td><td>10</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 3 ── -->
+    <div class="agent-card">
+      <div class="agent-header" style="background:linear-gradient(135deg,#f0fff4,#fff);">
+        <div class="agent-emoji">👨‍🍳</div>
+        <div class="agent-meta">
+          <div class="agent-number">סוכן מספר 3 — שלב 2</div>
+          <div class="agent-name">Recipe Engineer</div>
+          <div class="agent-role">Culinary Recipe Engineer — מהנדס מתכונים קולינרי</div>
+        </div>
+        <div class="agent-phase-badge" style="background:var(--orange);">Phase 2 — סדרתי</div>
+      </div>
+
+      <div class="agent-body">
+        <div class="agent-goal" style="grid-column:1/-1">
+          <div class="agent-section-title">🎯 מטרה</div>
+          <strong>שלב א — מיזוג ודירוג:</strong> קריאת שני קובצי ה-JSON משלב 1. מיזוג ויצירת רשימה מאוחדת. מנות המופיעות בשני המקורות מקבלות דגל <code>cross_platform: true</code> ובונוס דירוג. ניקוד כל מנה על פי מדד מגמה משולב (כיסוי עיתונאי + ציון אינטראקציה). בחירת 10 המנות המובילות ושמירה ב-<code>output/trending_dishes_final.json</code>.
+          <br/><br/>
+          <strong>שלב ב — שחזור מתכונים:</strong> מחקר ושחזור מתכון מלא, מדויק, ידידותי לטבח הביתי עבור כל אחת מ-10 המנות. כל מתכון כולל: כותרת, תיאור, מנות, זמן הכנה, זמן בישול, רשימת מרכיבים עם מדידות בגרמים/מ"ל, שיטת הכנה ממוספרת, טיפ של שף, ואפשרויות תחליף. מנות ממקור אינסטגרם מקבלות הערה: "First spotted on Instagram — recipe reconstructed from visual analysis."
+        </div>
+
+        <div class="agent-backstory" style="grid-column:1/-1">
+          <div class="agent-section-title">📖 רקע ואישיות</div>
+          התאמן תחת שפים מפורסמים בפריז ובטוקיו לפני שהפך למפתח מתכונים במגזין אוכל בינלאומי מוביל.
+          הכוח-על שלו הוא הנדסה לאחור של מנות ממניות מסעדות, מאמרי אוכל ותוכן ויזואלי של מדיה חברתית למתכונים ביתיים ברורים וניתנים לשחזור.
+          מתעדף דיוק קולינרי, טכניקה נכונה וכמויות ריאליסטיות.
+          מתמחה גם במנות ממקור טקסטואלי וגם ויזואלי ברמת דיוק שווה.
+        </div>
+
+        <div>
+          <div class="agent-section-title">🛠 כלים</div>
+          <div class="tag-list">
+            <span class="tag tag-tool">SerperDevTool</span>
+            <span class="tag tag-tool">ScrapeWebsiteTool</span>
+            <span class="tag tag-tool">FileWriterTool</span>
+          </div>
+          <br/>
+          <table class="config-table">
+            <tr><td>SerperDevTool</td><td>מחקר מקורות מנות ורכיבי מתכון</td></tr>
+            <tr><td>ScrapeWebsiteTool</td><td>חילוץ נתוני מתכון מאתרי קולינריה</td></tr>
+            <tr><td>FileWriterTool</td><td>שמירת ה-JSON הממוזג וקובצי Markdown של המתכונים</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="agent-section-title">💡 מיומנויות</div>
+          <div class="tag-list">
+            <span class="tag tag-skill">שחזור מתכונים</span>
+            <span class="tag tag-skill">ידע טכניקת בישול</span>
+            <span class="tag tag-skill">המרת מידות מרכיבים</span>
+            <span class="tag tag-skill">מיזוג נתונים ממקורות מרובים</span>
+            <span class="tag tag-skill">לוגיקת ביטול כפילויות</span>
+            <span class="tag tag-skill">כתיבה קולינרית</span>
+            <span class="tag tag-skill">מומחיות מטבח בין-תרבותי</span>
+            <span class="tag tag-skill">תרגום ויזואלי למתכון</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">📤 פלט</div>
+          <div class="tag-list">
+            <span class="tag tag-output">output/trending_dishes_final.json</span>
+            <span class="tag tag-output">output/recipes/dish_01.md … dish_10.md</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">⚙️ תצורת LLM</div>
+          <table class="config-table">
+            <tr><td>מודל</td><td><code>LLM_MODEL</code> (ברירת מחדל: gpt-4o)</td></tr>
+            <tr><td>טמפרטורה</td><td>0.7</td></tr>
+            <tr><td>זיכרון</td><td>מופעל ✅</td></tr>
+            <tr><td>מקסימום איטרציות</td><td>10</td></tr>
+            <tr><td>תלות הקשר</td><td>דורש פלט מסוכן 1 + סוכן 2</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 4 ── -->
+    <div class="agent-card">
+      <div class="agent-header" style="background:linear-gradient(135deg,#fef9e7,#fff);">
+        <div class="agent-emoji">📚</div>
+        <div class="agent-meta">
+          <div class="agent-number">סוכן מספר 4 — שלב 3</div>
+          <div class="agent-name">Cookbook Editor</div>
+          <div class="agent-role">Monthly Cookbook Editor — עורך ספר בישול חודשי</div>
+        </div>
+        <div class="agent-phase-badge" style="background:#6c3483;">Phase 3 — סדרתי</div>
+      </div>
+
+      <div class="agent-body">
+        <div class="agent-goal" style="grid-column:1/-1">
+          <div class="agent-section-title">🎯 מטרה</div>
+          קריאת כל קובצי ה-Markdown של המתכונים מ-<code>output/recipes/</code> וקומפילציה שלהם לספר בישול חודשי מלוטש אחד בשם <em>"The Viral Kitchen — [חודש שנה]"</em>.
+          הספר חייב לכלול:
+          (1) עמוד שער עם כותרת, חודש וסלוגן,
+          (2) מבוא עורך של 300 מילה המתייחס לאינטרנט ולאינסטגרם כמקורות גילוי,
+          (3) תוכן עניינים,
+          (4) מתכונים מאורגנים לפי אזור מטבח עולמי (אסיה, אירופה, אמריקות, המזרח התיכון, אפריקה),
+          (5) מבוא של 100 מילה לכל קטע אזורי,
+          (6) קטע מיוחד בשם <em>"Instagram Originals"</em> למנות שמסומנות כ-cross_platform או ממקור אינסטגרם,
+          (7) מילון מונחים קולינריים.
+        </div>
+
+        <div class="agent-backstory" style="grid-column:1/-1">
+          <div class="agent-section-title">📖 רקע ואישיות</div>
+          עורך אוכל ותיק שפרסם 12 ספרי בישול והוביל את צוות העריכה במגזין קולינרי מוביל במשך עשור.
+          בעל עין מצוינת לזרימה, מבנה וסיפור — הופך אוסף גולמי של מתכונים למסע קולינרי מגובש.
+          בקיא היטב הן בתקשורת המזון המסורתית והן בגל החדש של תרבות הקולינריה המונעת ממדיה חברתית.
+          מייחס חשיבות לחוויית הקורא, ארגון ויזואלי, והפיכת האוכל לנגיש ומרגש ללא קשר למקור המגמה.
+        </div>
+
+        <div>
+          <div class="agent-section-title">🛠 כלים</div>
+          <div class="tag-list">
+            <span class="tag tag-tool">FileReadTool</span>
+            <span class="tag tag-tool">DirectoryReadTool</span>
+            <span class="tag tag-tool">FileWriterTool</span>
+          </div>
+          <br/>
+          <table class="config-table">
+            <tr><td>FileReadTool</td><td>קריאת קובצי Markdown של מתכונים בודדים</td></tr>
+            <tr><td>DirectoryReadTool</td><td>רשימת קבצים וסריקת תיקיית המתכונים</td></tr>
+            <tr><td>FileWriterTool</td><td>כתיבת קובץ ספר הבישול המלא המקומפל</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="agent-section-title">💡 מיומנויות</div>
+          <div class="tag-list">
+            <span class="tag tag-skill">מבנה עריכה</span>
+            <span class="tag tag-skill">סיפורי אוכל</span>
+            <span class="tag tag-skill">ידע מטבח אזורי</span>
+            <span class="tag tag-skill">עיצוב Markdown</span>
+            <span class="tag tag-skill">ארכיטקטורת ספר בישול</span>
+            <span class="tag tag-skill">כתיבת מילון מונחים</span>
+            <span class="tag tag-skill">אוריינות תרבות מזון מדיה חברתית</span>
+            <span class="tag tag-skill">אינטגרציה של תוכן חוצה-פלטפורמות</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">📤 פלט</div>
+          <div class="tag-list">
+            <span class="tag tag-output">output/cookbook_[Month_Year].md</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="agent-section-title">⚙️ תצורת LLM</div>
+          <table class="config-table">
+            <tr><td>מודל</td><td><code>LLM_MODEL</code> (ברירת מחדל: gpt-4o)</td></tr>
+            <tr><td>טמפרטורה</td><td>0.7</td></tr>
+            <tr><td>זיכרון</td><td>מופעל ✅</td></tr>
+            <tr><td>מקסימום איטרציות</td><td>10</td></tr>
+            <tr><td>תלות הקשר</td><td>דורש פלט מסוכן 3</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CUSTOM TOOLS ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">🔧</span> כלים מותאמים אישית</h2>
+    <p class="section-subtitle">שני כלים שנבנו מאפס לצורכי הפרויקט</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+      <div style="background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:4px solid #1a6fa0;">
+        <h3 style="color:#1a6fa0;font-size:1.1rem;margin-bottom:12px;">📷 InstagramReelsTool</h3>
+        <p style="font-size:0.9rem;color:var(--gray-600);margin-bottom:16px;">כלי מותאם המבוסס על <strong>Apify</strong> לסריקת Instagram Reels לפי האשטאג.</p>
+        <table class="config-table">
+          <tr><td>ספריה</td><td>apify-client</td></tr>
+          <tr><td>Actor</td><td>apify/instagram-hashtag-scraper</td></tr>
+          <tr><td>קלט</td><td>רשימת האשטאגים, מקסימום פריטים</td></tr>
+          <tr><td>פלט</td><td>caption, url, thumbnail_url, likes, views</td></tr>
+          <tr><td>סינון</td><td>מסנן תוכן ממומן (#ad, #sponsored)</td></tr>
+        </table>
+      </div>
+
+      <div style="background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:4px solid #1e8449;">
+        <h3 style="color:#1e8449;font-size:1.1rem;margin-bottom:12px;">👁 VisionAnalysisTool</h3>
+        <p style="font-size:0.9rem;color:var(--gray-600);margin-bottom:16px;">כלי מותאם המשתמש ב-<strong>GPT-4o Vision</strong> לניתוח תמונות מנות אוכל.</p>
+        <table class="config-table">
+          <tr><td>ספריה</td><td>openai</td></tr>
+          <tr><td>מודל</td><td>gpt-4o (vision)</td></tr>
+          <tr><td>קלט</td><td>URL של תמונה ציבורית</td></tr>
+          <tr><td>תהליך</td><td>הורדה → base64 → שליחה למודל</td></tr>
+          <tr><td>פלט</td><td>dish_name, visible_ingredients, cooking_technique, visual_appeal_score (1-10), trend_potential (1-10)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ENV VARS ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">🔑</span> משתני סביבה נדרשים</h2>
+    <p class="section-subtitle">כל ההגדרות נטענות מקובץ <code>.env</code> בזמן ריצה</p>
+
+    <div class="env-grid">
+      <div class="env-row">
+        <span class="env-key">OPENAI_API_KEY</span>
+        <span class="env-desc">מפתח אימות OpenAI — נדרש לכל LLMs ול-Embeddings</span>
+        <span class="env-default">חובה — אין ברירת מחדל</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">LLM_MODEL</span>
+        <span class="env-desc">מודל LLM ראשי לסוכנים 1, 3, 4</span>
+        <span class="env-default">ברירת מחדל: gpt-4o</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">LLM_VISION_MODEL</span>
+        <span class="env-desc">מודל עם יכולת ראיה לסוכן 2 (Instagram Scout)</span>
+        <span class="env-default">ברירת מחדל: gpt-4o</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">LLM_TEMPERATURE</span>
+        <span class="env-desc">רמת יצירתיות הסוכנים (0.0 = דטרמיניסטי, 1.0 = יצירתי)</span>
+        <span class="env-default">ברירת מחדל: 0.7</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">LLM_MANAGER_TEMPERATURE</span>
+        <span class="env-desc">טמפרטורת Manager LLM — נמוכה לייציבות</span>
+        <span class="env-default">ברירת מחדל: 0.0</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">EMBEDDING_MODEL</span>
+        <span class="env-desc">מודל Embedding לזיכרון משותף של הסוכנים</span>
+        <span class="env-default">ברירת מחדל: text-embedding-3-small</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">SERPER_API_KEY</span>
+        <span class="env-desc">מפתח API לחיפוש ווב — serper.dev</span>
+        <span class="env-default">חובה לסוכנים 1 ו-3</span>
+      </div>
+      <div class="env-row">
+        <span class="env-key">APIFY_API_KEY</span>
+        <span class="env-desc">מפתח API לסריקת Instagram — apify.com</span>
+        <span class="env-default">חובה לסוכן 2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OUTPUT FILES ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">📁</span> קבצי פלט</h2>
+    <p class="section-subtitle">כל הקבצים נשמרים בתיקיית <code>output/</code></p>
+
+    <div class="output-grid">
+      <div class="output-card">
+        <div class="output-path">output/web_dishes.json</div>
+        <div class="output-desc">10 מנות ממקורות אינטרנט — שם, מוצא, מרכיבים, סיבת מגמה, מקורות מאומתים</div>
+      </div>
+      <div class="output-card">
+        <div class="output-path">output/ig_dishes.json</div>
+        <div class="output-desc">10 מנות מ-Instagram Reels — ניתוח ויזואלי, ציוני אינטראקציה, קישורי Reel</div>
+      </div>
+      <div class="output-card">
+        <div class="output-path">output/trending_dishes_final.json</div>
+        <div class="output-desc">הרשימה הסופית הממוזגת, מבוטלת כפילויות ומדורגת — top 10 עם מדד מגמה משולב</div>
+      </div>
+      <div class="output-card">
+        <div class="output-path">output/recipes/dish_01.md … dish_10.md</div>
+        <div class="output-desc">10 קובצי Markdown של מתכונים מלאים — כל אחד עם מרכיבים, שיטה, טיפ שף ותחליפים</div>
+      </div>
+      <div class="output-card">
+        <div class="output-path">output/cookbook_[Month_Year].md</div>
+        <div class="output-desc">ספר הבישול החודשי המלוטש — שער, מבוא, תוכן עניינים, פרקים אזוריים, Instagram Originals, מילון</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RULES ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">📏</span> כללי התנהגות המערכת</h2>
+    <p class="section-subtitle">עקרונות המנחים את כל הסוכנים</p>
+    <ul class="rules-list">
+      <li>תמיד להגיב באנגלית מקצועית ברורה</li>
+      <li>לעולם לא לבדות שמות מנות, מתכונים או מקורות — לסמן אי-ודאות במפורש</li>
+      <li>מתכונים חייבים להשתמש בכמויות ריאליסטיות וטכניקות בישול נכונות</li>
+      <li>להבחין בבירור בין מנות ממקור אינטרנט ומנות ממקור אינסטגרם</li>
+      <li>ספר הבישול הסופי חייב להרגיש כמו פרסום מזון פרמיום — לא רשימה</li>
+      <li>דיווח סטטוס פייפליין בפורמט: AGENT | PHASE | STATUS | OUTPUT</li>
+      <li>סינון תוכן ממומן (#ad, #sponsored, #gifted) בסריקת אינסטגרם</li>
+      <li>מנות המופיעות בשני המקורות מקבלות עדיפות ובונוס דירוג</li>
+    </ul>
+  </section>
+
+  <!-- ══ TECH STACK ══ -->
+  <section>
+    <h2 class="section-title"><span class="icon">🏗</span> סטק טכנולוגי</h2>
+    <p class="section-subtitle">כל הספריות והשירותים בהם משתמשת המערכת</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">🐍 Python</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">asyncio, concurrent.futures, base64, json, os, datetime, requests</p>
+      </div>
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">🤖 CrewAI 1.11</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">Agent, Task, Crew, Process, LLM, BaseTool, memory</p>
+      </div>
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">🔍 crewai-tools</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">SerperDevTool, ScrapeWebsiteTool, FileWriterTool, FileReadTool, DirectoryReadTool</p>
+      </div>
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">🧠 OpenAI API</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">GPT-4o (text + vision), text-embedding-3-small לזיכרון</p>
+      </div>
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">📲 Apify Client</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">instagram-hashtag-scraper actor לסריקת Reels</p>
+      </div>
+      <div style="background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);">
+        <div style="font-weight:800;margin-bottom:8px;color:var(--red-dark);">🔎 Serper.dev</div>
+        <p style="font-size:0.85rem;color:var(--gray-600);">Google Search API לחיפוש אינטרנטי מהיר</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <strong>The Viral Kitchen</strong> — מערכת בינה מלאכותית קולינרית אוטומטית &nbsp;|&nbsp;
+  בנוי על CrewAI + GPT-4o + Apify &nbsp;|&nbsp;
+  <span style="opacity:0.6;">project_overview.html</span>
+</footer>
+
+</body>
+</html>

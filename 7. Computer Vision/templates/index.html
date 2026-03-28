@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המאמן האישי שלך</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>המאמן האישי שלך</h1>
+        <p class="subtitle">זיהוי תרגילים בזמן אמת</p>
+    </header>
+
+    <main>
+        <div class="video-container">
+            <img src="/video_feed" alt="וידאו מצלמה" id="video-feed">
+            <div class="fps-badge" id="fps">0 FPS</div>
+        </div>
+
+        <div class="panel">
+            <div class="metric-card exercise-card">
+                <span class="label">תרגיל</span>
+                <span class="value" id="exercise">ממתין...</span>
+            </div>
+
+            <div class="metric-card reps-card">
+                <span class="label">חזרות</span>
+                <span class="value reps-value" id="reps">0</span>
+            </div>
+
+            <div class="metric-card quality-card" id="quality-card">
+                <span class="label">איכות ביצוע</span>
+                <span class="value" id="quality">ממתין</span>
+            </div>
+
+            <div class="feedback" id="feedback">
+                עמדו מול המצלמה כדי להתחיל
+            </div>
+
+            <button class="reset-btn" id="reset-btn">איפוס חזרות</button>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+crewai
+crewai-tools
+openai
+flask
+pdfplumber
+pytesseract
+Pillow
+openpyxl
+python-docx

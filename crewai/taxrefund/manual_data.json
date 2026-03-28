@@ -1,0 +1,82 @@
+{
+  "form106": [
+    {
+      "source": "טופס 106 (הזנה ידנית)",
+      "tax_year": "2022",
+      "employer_name": "מגדל חברה לביטוח בע\"מ",
+      "employer_file": "",
+      "months_employed": 12,
+      "income_type": "קצבה",
+      "gross_income": 180354,
+      "tax_withheld": 11343,
+      "bituach_leumi_employee": 0,
+      "health_insurance_employee": 0,
+      "income_for_pension": 0,
+      "income_for_bituach": 0,
+      "pension_employee": 0,
+      "pension_employer": 0,
+      "hishtalmut_employee": 0,
+      "hishtalmut_employer": 0,
+      "credit_points_used": 0,
+      "credit_used_amount": 0,
+      "notes": "הכנסה מקצבה — אין הפרשה לפנסיה. זוהי קצבת פנסיה ממגדל ביטוח, לא שכר עבודה."
+    },
+    {
+      "source": "טופס 106 (הזנה ידנית)",
+      "tax_year": "2022",
+      "employer_name": "מגדל מקפת אישית",
+      "employer_file": "935967851",
+      "months_employed": 12,
+      "income_type": "קצבה מזכה",
+      "gross_income": 41443,
+      "tax_withheld": 8289,
+      "bituach_leumi_employee": 0,
+      "health_insurance_employee": 0,
+      "income_for_pension": 0,
+      "income_for_bituach": 0,
+      "pension_employee": 0,
+      "pension_employer": 0,
+      "hishtalmut_employee": 0,
+      "hishtalmut_employer": 0,
+      "credit_points_used": 0,
+      "credit_used_amount": 0,
+      "notes": "קצבה מזכה לפי סעיף 9א — מגדל מקפת אישית תיק 935967851."
+    }
+  ],
+  "gmel_withdrawal": [
+    {
+      "source": "מסמך מור גמל להשקעה (OCR)",
+      "tax_year": "2022",
+      "fund_name": "מור גמל להשקעה",
+      "withdrawal_principal": 50000,
+      "net_loss": -4577,
+      "tax_withheld": 227,
+      "notes": "משיכת קרן — אינה הכנסה חייבת. הופסד ₪4,577 — מקטין הכנסה חייבת. ₪227 מס שנוכה שלא כדין — ניתן להחזר."
+    }
+  ],
+  "capital_gains": [
+    {
+      "source": "אישור ניכוי מס במקור — רווח הון (הזנה ידנית)",
+      "tax_year": "2022",
+      "bank_name": "בנק הפועלים",
+      "account_number": "",
+      "cg_stocks_gain": 1021,
+      "cg_stocks_tax": 255,
+      "cg_stocks_loss": 0,
+      "cg_loss_carryover": 0,
+      "bonds_interest": 82,
+      "bonds_interest_tax": 21,
+      "dividend_il": 0,
+      "dividend_il_tax": 0,
+      "dividend_foreign": 0,
+      "dividend_foreign_tax": 0,
+      "deposits_interest": 0,
+      "deposits_interest_tax": 0,
+      "non_traded_gain": 0,
+      "non_traded_tax": 0,
+      "total_tax_traded": 276,
+      "total_tax_non_traded": 0,
+      "notes": ""
+    }
+  ]
+}

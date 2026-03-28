@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>ConsumerJusticeAI — File a Formal Complaint</title>
+
+  <!-- Tailwind (Stitch-generated config) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;0,800;1,400;1,800&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Supplemental component styles -->
+  <link rel="stylesheet" href="static/css/main.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e9e2d3",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-high": "#efe7d9",
+            "secondary": "#90494d",
+            "surface-bright": "#fff8ef",
+            "secondary-container": "#fda3a6",
+            "on-error-container": "#93000a",
+            "surface-dim": "#e1d9cb",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#343026",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#1e1b13",
+            "surface": "#fff8ef",
+            "on-surface": "#1e1b13",
+            "secondary-fixed": "#ffdada",
+            "surface-tint": "#af2b3e",
+            "outline": "#8c7071",
+            "surface-container-low": "#fbf3e4",
+            "primary-fixed": "#ffdada",
+            "surface-variant": "#e9e2d3",
+            "outline-variant": "#e0bfbf",
+            "primary-fixed-dim": "#ffb3b5",
+            "primary": "#570013",
+            "surface-container": "#f5edde",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#ff828a",
+            "inverse-on-surface": "#f8f0e1",
+            "primary-container": "#800020",
+            "error-container": "#ffdad6",
+            "background": "#fff8ef",
+            "on-surface-variant": "#584141",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#79363b"
+          },
+          fontFamily: {
+            "headline": ["Newsreader", "serif"],
+            "body":     ["Public Sans", "sans-serif"],
+            "label":    ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem", "lg": "0.25rem",
+            "xl": "0.5rem", "full": "0.75rem"
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+    }
+    body { font-family: 'Public Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Newsreader', serif; }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary">
+
+<!-- ── Top Nav ────────────────────────────────────────────────────────── -->
+<nav class="bg-[#fff8ef] flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+  <div class="flex items-center gap-8">
+    <span class="font-serif text-2xl font-black text-[#800020] italic">ConsumerJusticeAI</span>
+    <div class="hidden md:flex gap-6">
+      <a class="text-[#4e4639] font-medium hover:text-[#570013] transition-colors duration-300" href="#">Dashboard</a>
+      <a class="text-[#800020] border-b-2 border-[#800020] pb-1 font-bold" href="#">My Cases</a>
+      <a class="text-[#4e4639] font-medium hover:text-[#570013] transition-colors duration-300" href="#">Support</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <button class="material-symbols-outlined text-[#4e4639]" aria-label="Notifications">notifications</button>
+    <button class="material-symbols-outlined text-[#4e4639]" aria-label="Account">account_circle</button>
+    <button class="ml-4 bg-primary-container text-on-primary px-6 py-2 text-sm font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">New Case</button>
+  </div>
+</nav>
+
+<div class="bg-[#f5eee3] h-[1px] w-full"></div>
+
+<!-- ── Main ──────────────────────────────────────────────────────────── -->
+<main class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+
+  <!-- Header -->
+  <header class="mb-16 text-center md:text-left relative">
+    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+      <div class="w-24 h-24 flex items-center justify-center bg-surface-container-low text-primary-container border border-outline-variant/20">
+        <span class="material-symbols-outlined !text-6xl">balance</span>
+      </div>
+      <div>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-primary leading-none mb-4">
+          Formal Complaint Submission
+        </h1>
+        <p class="font-body text-lg text-on-surface-variant max-w-xl opacity-80">
+          Documenting consumer grievances with digital precision. Our AI researches applicable law
+          and dispatches a legally-grounded letter on your behalf.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Progress Tracker ────────────────────────────────────────────── -->
+  <div class="progress-track" role="progressbar" aria-label="Claim processing steps">
+    <div class="progress-step" data-step="1">
+      <div class="step-circle">1</div>
+      <span class="step-label">Claim Submitted</span>
+    </div>
+    <div class="progress-step" data-step="2">
+      <div class="step-circle">2</div>
+      <span class="step-label">Research</span>
+    </div>
+    <div class="progress-step" data-step="3">
+      <div class="step-circle">3</div>
+      <span class="step-label">Drafting</span>
+    </div>
+    <div class="progress-step" data-step="4">
+      <div class="step-circle">4</div>
+      <span class="step-label">Sent</span>
+    </div>
+  </div>
+
+  <!-- Affidavit header banner -->
+  <div class="w-full bg-surface-container-highest px-8 py-10 mb-12 flex flex-col md:flex-row justify-between items-baseline gap-4">
+    <span class="text-2xl font-headline italic text-primary-container">Statement of Grievance</span>
+    <span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">
+      Reference ID: CJ-<span id="ref-id">----</span>
+    </span>
+  </div>
+
+  <!-- ── Form ──────────────────────────────────────────────────────────── -->
+  <section class="bg-surface-container-low p-8 md:p-12">
+    <form id="claim-form" novalidate class="space-y-12">
+
+      <!-- Section 1: Parties -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+
+        <div class="space-y-8">
+          <h2 class="text-2xl font-headline font-bold text-on-surface border-b border-outline-variant/30 pb-2">
+            Consumer Information
+          </h2>
+          <div class="group">
+            <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                   for="consumer_name">Consumer Full Name</label>
+            <input id="consumer_name" name="consumer_name" type="text" required
+                   class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-2 transition-all placeholder:text-on-surface-variant/30"
+                   placeholder="Legal Name"/>
+          </div>
+          <div class="group">
+            <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                   for="consumer_email">Your Email / Reply-To</label>
+            <input id="consumer_email" name="consumer_email" type="email" required
+                   class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-2 transition-all placeholder:text-on-surface-variant/30"
+                   placeholder="email@example.com"/>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <h2 class="text-2xl font-headline font-bold text-on-surface border-b border-outline-variant/30 pb-2">
+            Company Information
+          </h2>
+          <div class="group">
+            <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                   for="company_name">Company Name</label>
+            <input id="company_name" name="company_name" type="text" required
+                   class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-2 transition-all placeholder:text-on-surface-variant/30"
+                   placeholder="Entity being reported"/>
+          </div>
+          <div class="group">
+            <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                   for="company_email">Company Email</label>
+            <input id="company_email" name="company_email" type="email" required
+                   class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-2 transition-all placeholder:text-on-surface-variant/30"
+                   placeholder="contact@company.com"/>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 2: Narrative -->
+      <div class="space-y-10 pt-6">
+        <h2 class="text-2xl font-headline font-bold text-on-surface border-b border-outline-variant/30 pb-2">
+          Narrative &amp; Resolution
+        </h2>
+
+        <div class="group">
+          <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                 for="issue">Multi-line Issue Description</label>
+          <textarea id="issue" name="issue" rows="6" required
+                    class="w-full bg-surface-container-lowest/50 border border-outline-variant/20 focus:border-primary focus:ring-0 p-4 transition-all placeholder:text-on-surface-variant/30 text-sm"
+                    placeholder="Detail the events chronologically — include dates, amounts, and any previous contact with the company…"></textarea>
+        </div>
+
+        <div class="group">
+          <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+                 for="desired_outcome">Desired Outcome</label>
+          <textarea id="desired_outcome" name="desired_outcome" rows="3" required
+                    class="w-full bg-surface-container-lowest/50 border border-outline-variant/20 focus:border-primary focus:ring-0 p-4 transition-all placeholder:text-on-surface-variant/30 text-sm"
+                    placeholder="What would constitute a fair resolution? (e.g. Full refund of $49.99, written apology…)"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 3: Evidence Upload ────────────────────────────────── -->
+      <div class="space-y-4 pt-2">
+        <h2 class="text-2xl font-headline font-bold text-on-surface border-b border-outline-variant/30 pb-2">
+          Supporting Evidence <span class="text-sm font-body font-normal text-on-surface-variant/60 ml-2">Optional</span>
+        </h2>
+        <p class="font-body text-xs text-on-surface-variant uppercase tracking-widest">
+          Attach receipts, screenshots, correspondence, or any relevant documents.
+        </p>
+
+        <div class="upload-zone" id="upload-zone" role="button" aria-label="Upload evidence files">
+          <input type="file" id="evidence-files" name="evidence" multiple
+                 accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx,.txt,.eml"
+                 aria-describedby="upload-hint"/>
+          <span class="material-symbols-outlined upload-icon block">upload_file</span>
+          <p class="font-label font-semibold text-sm text-on-surface-variant">
+            Drag &amp; drop files here, or click to browse
+          </p>
+          <p id="upload-hint" class="upload-hint">
+            Accepted: PDF, images, Word, TXT, EML &nbsp;·&nbsp; Max 10 MB per file
+          </p>
+          <div class="file-list" id="file-list"></div>
+        </div>
+      </div>
+
+      <!-- Action row -->
+      <div class="pt-10 flex flex-col md:flex-row items-center justify-between gap-8 border-t border-outline-variant/20">
+        <div class="flex items-center gap-4 text-secondary">
+          <span class="material-symbols-outlined text-xl">fact_check</span>
+          <p class="font-body text-sm font-medium">Your complaint is ready for review</p>
+        </div>
+
+        <button id="submit-btn" type="submit"
+                class="w-full md:w-auto px-12 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-label font-bold text-sm tracking-[0.15em] uppercase shadow-lg shadow-primary/10 hover:shadow-primary/20 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none">
+          <span class="btn-spinner"></span>
+          <span class="btn-text">Send Complaint via AI</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- ── Result Panel ─────────────────────────────────────────────── -->
+    <div id="result-panel" role="alert">
+      <p class="result-title" id="result-title">Processing…</p>
+      <div class="result-body" id="result-body"></div>
+    </div>
+
+  </section>
+
+  <!-- Editorial detail section -->
+  <div class="mt-24 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-7">
+      <img class="w-full h-80 object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-700"
+           src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqQZNIUP9y4OtdLoqqQfI-wAEPV3-5Xi8gYHB5UJ5kLUtg-17A60tlm8yLXPeMKUrAnabeQBQ1156F8GNlddtjtoWLITuh8ozhOwcOy6mSG90pl5eExFueDjmV1Cy5Lnf8v6JHBeUeXxSchmnoSbZe6t9kJXFzVWlj1x6Xi78eR3gnI6f9lI68tqJ15xv4STyYZNJCA8lMgH_jI42X-4Ylc0P0-f18w-i0fNXc8xzVGm9ji9tzYZMEzPMLybw80kYR_3qA0HxKP3sM"
+           alt="Legal gavel on wooden sound block"/>
+    </div>
+    <div class="md:col-span-5 md:-ml-12 bg-white p-8 border border-outline-variant/10 shadow-xl">
+      <h3 class="text-3xl font-headline font-bold text-primary mb-4 italic">Lex Automata</h3>
+      <p class="font-body text-sm leading-relaxed text-on-surface-variant">
+        Our AI analyzes your submission against current consumer protection statutes in real-time.
+        The CrewAI pipeline performs legal research, drafts a formal letter, and dispatches it —
+        all within minutes.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────────────── -->
+<footer class="bg-[#f5eee3] flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full gap-4 border-t border-[#e8dfd2]">
+  <div class="flex flex-col gap-2">
+    <span class="font-serif text-lg font-bold text-[#4e4639]">ConsumerJusticeAI</span>
+    <p class="font-sans text-[10px] uppercase tracking-widest text-[#7c705e]">
+      &copy; 2026 ConsumerJusticeAI. Professional Legal Information Only. Not a substitute for legal advice.
+    </p>
+  </div>
+  <div class="flex gap-6">
+    <a class="font-sans text-xs uppercase tracking-widest text-[#7c705e] hover:text-[#1e1b13] transition-all" href="#">Legal Disclaimers</a>
+    <a class="font-sans text-xs uppercase tracking-widest text-[#7c705e] hover:text-[#1e1b13] transition-all" href="#">Terms of Service</a>
+    <a class="font-sans text-xs uppercase tracking-widest text-[#7c705e] hover:text-[#1e1b13] transition-all" href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- ── Scripts ────────────────────────────────────────────────────────── -->
+<script src="static/js/justice_tracker.js"></script>
+<script>
+  // ── Config ────────────────────────────────────────────────────────────
+  // Change to your Railway backend URL for production.
+  const BACKEND_URL = "http://localhost:5000";
+
+  // ── Reference ID ──────────────────────────────────────────────────────
+  document.getElementById("ref-id").textContent =
+    "2026-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+  // ── File Upload ───────────────────────────────────────────────────────
+  const uploadZone = document.getElementById("upload-zone");
+  const fileInput  = document.getElementById("evidence-files");
+  const fileList   = document.getElementById("file-list");
+  let   attachedFiles = [];
+
+  function formatBytes(b) {
+    return b < 1024 ? b + " B"
+         : b < 1048576 ? (b / 1024).toFixed(1) + " KB"
+         : (b / 1048576).toFixed(1) + " MB";
+  }
+
+  function renderFileList() {
+    fileList.innerHTML = "";
+    attachedFiles.forEach((f, i) => {
+      const item = document.createElement("div");
+      item.className = "file-item";
+      item.innerHTML = `
+        <span class="material-symbols-outlined" style="font-size:1rem">attach_file</span>
+        <span>${f.name}</span>
+        <span style="color:#8c7071;font-size:0.7rem">${formatBytes(f.size)}</span>
+        <button class="file-remove" aria-label="Remove ${f.name}" data-index="${i}">&times;</button>`;
+      fileList.appendChild(item);
+    });
+  }
+
+  fileInput.addEventListener("change", () => {
+    attachedFiles = [...attachedFiles, ...Array.from(fileInput.files)];
+    fileInput.value = "";
+    renderFileList();
+  });
+
+  fileList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".file-remove");
+    if (!btn) return;
+    attachedFiles.splice(parseInt(btn.dataset.index, 10), 1);
+    renderFileList();
+  });
+
+  uploadZone.addEventListener("dragover",  (e) => { e.preventDefault(); uploadZone.classList.add("drag-over"); });
+  uploadZone.addEventListener("dragleave", ()  => uploadZone.classList.remove("drag-over"));
+  uploadZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove("drag-over");
+    attachedFiles = [...attachedFiles, ...Array.from(e.dataTransfer.files)];
+    renderFileList();
+  });
+
+  // ── Form submission ───────────────────────────────────────────────────
+  const form       = document.getElementById("claim-form");
+  const submitBtn  = document.getElementById("submit-btn");
+  const resultPanel= document.getElementById("result-panel");
+  const resultTitle= document.getElementById("result-title");
+  const resultBody = document.getElementById("result-body");
+
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    submitBtn.dataset.loading = on;
+  }
+
+  function showResult(title, body, type /* success | error */) {
+    resultTitle.textContent = title;
+    resultBody.textContent  = body;
+    resultPanel.className   = `visible ${type}`;
+    resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    const payload = {
+      consumer_name:   form.consumer_name.value.trim(),
+      consumer_email:  form.consumer_email.value.trim(),
+      company_name:    form.company_name.value.trim(),
+      company_email:   form.company_email.value.trim(),
+      issue:           form.issue.value.trim(),
+      desired_outcome: form.desired_outcome.value.trim(),
+    };
+
+    setLoading(true);
+    resultPanel.className = "";     // hide result panel
+    JusticeTracker.step(1);         // Step 1: Submitted
+
+    try {
+      // Step 2: Research (shown while waiting)
+      setTimeout(() => JusticeTracker.step(2), 3000);
+      // Step 3: Drafting
+      setTimeout(() => JusticeTracker.step(3), 8000);
+
+      const res  = await fetch(`${BACKEND_URL}/submit-claim`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        JusticeTracker.reset();
+        showResult(
+          "Submission Failed",
+          `Error ${res.status}: ${data.error || "Unknown error."}\n\n${data.detail || ""}`,
+          "error"
+        );
+      } else {
+        JusticeTracker.step(4);           // Step 4: Sent
+        JusticeTracker.complete();
+        showResult("Complaint Dispatched Successfully", data.result, "success");
+        form.reset();
+        attachedFiles = [];
+        renderFileList();
+      }
+
+    } catch (err) {
+      JusticeTracker.reset();
+      showResult(
+        "Connection Error",
+        `Could not reach the backend at ${BACKEND_URL}.\n\nMake sure the backend server is running.\n\nDetails: ${err.message}`,
+        "error"
+      );
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+# Serve the static frontend with a minimal Python HTTP server
+startCommand = "python -m http.server $PORT"
+restartPolicyType = "ON_FAILURE"
